@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import '@fontsource/press-start-2p';
+import '@fontsource/vt323';
 import { App } from '@capacitor/app';
 
 let playing = false;
@@ -415,11 +417,24 @@ $('lGo').onclick = async () => {
 $('logoutBtn').onclick = () => { localStorage.removeItem('maps_session'); me = null; show('auth'); };
 $('quitBtn').onclick = () => { try { App.exitApp(); } catch (e) { window.close(); } };
 
+const hex = (n) => '#' + n.toString(16).padStart(6, '0');
+const hsl = (c) => 'hsl(' + c[0] * 360 + ' ' + c[1] * 100 + '% ' + (c[2] + 0.04) * 100 + '%)';
 GAMES.forEach((g, i) => {
   const b = document.createElement('button');
-  b.innerHTML = g.name.toUpperCase() + '<small>' + g.desc + '</small>';
+  b.className = 'gc';
+  b.innerHTML = '<div class="thumb" style="background:linear-gradient(' + hex(g.sky) + ' 62%,' + hsl(g.grass) + ' 62%)"></div><span class="gname">' + g.name.toUpperCase() + '</span><small>' + g.desc + '</small>';
   b.onclick = () => startGame(i);
   $('gameList').appendChild(b);
+});
+
+// Tombol mata: lihat / sembunyikan sandi
+document.querySelectorAll('.eye').forEach((btn) => {
+  btn.onclick = () => {
+    const input = $(btn.dataset.for);
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.textContent = show ? '🙈' : '👁';
+  };
 });
 
 function startGame(i) {
