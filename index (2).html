@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Maps</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="menu">
+    <div id="menu-bg"></div>
+
+    <section id="auth" class="screen">
+      <img id="btnLogin" class="imgbtn" src="./loginbtn.png" alt="Log-In" />
+      <img id="btnSignin" class="imgbtn" src="./signinbtn.png" alt="Sign-In" />
+    </section>
+
+    <section id="login" class="screen hidden">
+      <div class="panel narrow">
+        <h2>LOG-IN</h2>
+        <input id="lUser" placeholder="Username" autocapitalize="off" autocomplete="off" />
+        <div class="pw"><input id="lPass" type="password" placeholder="Password" /><button type="button" class="eye" data-for="lPass">👁</button></div>
+        <p id="lErr" class="err"></p>
+        <div class="row"><button id="lGo" class="green">MASUK</button><button id="lBack">KEMBALI</button></div>
+      </div>
+    </section>
+
+    <section id="signup" class="screen hidden">
+      <div class="panel">
+        <h2>SIGN-IN</h2>
+        <div class="cols">
+          <div class="col">
+            <input id="sUser" placeholder="Username (min. 3 huruf)" autocapitalize="off" autocomplete="off" />
+            <div class="pw"><input id="sPass" type="password" placeholder="Password (min. 4)" /><button type="button" class="eye" data-for="sPass">👁</button></div>
+            <p id="sErr" class="err"></p>
+          </div>
+          <div class="col">
+            <div class="label">PILIH KARAKTER</div>
+            <div class="row">
+              <div class="gcard" id="gCowok"><img src="./cowok.jpg" alt="" /><b>COWOK</b></div>
+              <div class="gcard" id="gCewek"><img src="./cewek.jpg" alt="" /><b>CEWEK</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="row"><button id="sGo" class="green">BUAT AKUN</button><button id="sBack">KEMBALI</button></div>
+      </div>
+    </section>
+
+    <section id="lobby" class="screen hidden">
+      <div class="panel">
+        <div class="top">
+          <div id="me"><img id="meImg" alt="" /><b id="meName"></b></div>
+          <div class="row"><button id="logoutBtn" class="red">LOG OUT</button><button id="quitBtn" class="red">KELUAR</button></div>
+        </div>
+        <h2>PILIH GAME</h2>
+        <div id="gameList"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div id="joy"><div id="stick"></div></div>
+    <button id="jumpBtn" class="green">LOMPAT</button>
+    <button id="menuBtn">☰</button>
+    <button id="chatBtn"><img src="./chat.png" alt="Chat" /></button>
+    <div id="chat" class="panel hidden">
+      <div id="chatLog"></div>
+      <div class="row nowrap"><input id="chatIn" placeholder="Ketik pesan..." maxlength="120" /><button id="chatSend" class="green">KIRIM</button></div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
