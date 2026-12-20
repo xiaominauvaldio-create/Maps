@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Maps</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="menu">
+    <div id="menu-bg"></div>
+    <div id="menu-buttons">
+      <button id="playBtn">PLAY</button>
+      <button id="quitBtn" class="secondary">KELUAR</button>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div id="joy"><div id="stick"></div></div>
+    <button id="jumpBtn">LOMPAT</button>
+    <button id="menuBtn">☰</button>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
