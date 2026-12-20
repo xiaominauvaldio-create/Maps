@@ -5,12 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "capacitor:sync:after": "node patch-android.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^6.1.0",
     "@capacitor/app": "^6.0.0",
     "@capacitor/core": "^6.1.0",
+    "@fontsource/press-start-2p": "^5.0.0",
+    "@fontsource/vt323": "^5.0.0",
     "three": "^0.160.0"
   },
   "devDependencies": {
