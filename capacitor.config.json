@@ -1,5 +1,6 @@
 {
   "appId": "com.maps.game",
   "appName": "Maps",
-  "webDir": "dist"
+  "webDir": "dist",
+  "backgroundColor": "#0d1b2a"
 }
